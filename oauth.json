@@ -1,0 +1,14 @@
+OAuth-based Tokens
+OAuth tokens provide added benefit over PATs as they are associated with a user. The tokens are generated through a set of standardised requests, all of which is initiatied by a user in your application. An example of this is when 3rd party sites provide the option of signing in with Google. In this way, this token is bound to both the organisation and the user. They allow the organisation to access resources on the user's behalf.
+
+This token scheme should be used when end-users of your applications are the ones using the data. For example, on a desktop app or web app where you wish to show chart information to logged in users, you would get them to "link" their account with ChartFox. This would then allow you to generate tokens on their behalf to access data granted to you.
+
+Because these tokens are the property of the user, they can be used client side (for example, in javascript frontend code or a desktop application).
+
+Specific guidance on how to consume OAuth can be found at https://www.oauth.com/. Please note that scopes should be space delimited.
+
+When your account is enabled for OAuth you will see OAuth client details in your organisation. These consist of a and . You can then follow a OAuth 2.0 procedure. The ChartFox OAuth URLs are listed below.client_idclient_secret
+
+URL	Description
+https://api.chartfox.org/oauth/authorize	Base authorization URL
+https://api.chartfox.org/oauth/token	Token URL

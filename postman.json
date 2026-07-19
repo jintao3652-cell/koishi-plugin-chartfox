@@ -1,0 +1,587 @@
+
+{
+    "variable": [
+        {
+            "id": "baseUrl",
+            "key": "baseUrl",
+            "type": "string",
+            "name": "string",
+            "value": "https:\/\/api.chartfox.org"
+        }
+    ],
+    "info": {
+        "name": "ChartFox API Documentation",
+        "_postman_id": "68e6d3c9-4c17-4287-9fa3-0341a18a50f9",
+        "description": "API documentation for the ChartFox API.",
+        "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json",
+        "version": "2.0.0"
+    },
+    "item": [
+        {
+            "name": "Airports",
+            "description": "\nEndpoints for searching and viewing airports",
+            "item": [
+                {
+                    "name": "List Airports",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "v2\/airports",
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "1",
+                                    "description": "The page number. Defaults to 1",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "query",
+                                    "value": "Gatwick",
+                                    "description": "String to search by. The airport name and ICAO code will be matched with this parameter.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "identQuery",
+                                    "value": "EGK",
+                                    "description": "Search query for a full or partial airport ICAO\/IATA code.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "nameQuery",
+                                    "value": "Gatwick",
+                                    "description": "Search query for the airport name code.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "isoCountry",
+                                    "value": "GB",
+                                    "description": "Search by the airport's country ISO Alpha 2 code (e.g. for the UK it would be \"GB\").",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "supported",
+                                    "value": "",
+                                    "description": "Filter by whether to only show airports that are supported (either have a source or have charts).",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "idents[][0]",
+                                    "value": "architecto",
+                                    "description": "List of idents to filter by",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "ids[][0]",
+                                    "value": "4326.41688",
+                                    "description": "List of ids to filter by",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/v2\/airports?page=1&query=Gatwick&identQuery=EGK&nameQuery=Gatwick&isoCountry=GB&supported=&idents[][0]=architecto&ids[][0]=4326.41688"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"identQuery\":\"bngz\",\"nameQuery\":\"architecto\",\"isoCountry\":\"ng\",\"supported\":true,\"idents\":[\"architecto\"],\"ids\":[4326.41688]}"
+                        },
+                        "description": "Lists all airports matching any given search parameters. Returns a paginated response.\n\n **Requried Token Scopes**: \n - *airports:view* \n"
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"current_page\":1,\"data\":[{\"id\":1,\"ident\":\"ECOW\",\"icao_code\":\"ECOW\",\"iata_code\":null,\"name\":\"O'Kon Alley\",\"type\":\"medium_airport\",\"latitude\":46.965547,\"longitude\":50.015088,\"elevation_ft\":528,\"iso_a2_country\":\"GB\",\"has_charts\":false,\"has_sources\":false},{\"id\":2,\"ident\":\"ZNEW\",\"icao_code\":\"ZNEW\",\"iata_code\":null,\"name\":\"Zackary Throughway\",\"type\":\"medium_airport\",\"latitude\":-82.810439,\"longitude\":47.859695,\"elevation_ft\":446,\"iso_a2_country\":\"GB\",\"has_charts\":false,\"has_sources\":false}],\"first_page_url\":\"\\\/?page=1\",\"from\":1,\"last_page\":1,\"last_page_url\":\"\\\/?page=1\",\"links\":[{\"url\":null,\"label\":\"&laquo; Previous\",\"page\":null,\"active\":false},{\"url\":\"\\\/?page=1\",\"label\":\"1\",\"page\":1,\"active\":true},{\"url\":null,\"label\":\"Next &raquo;\",\"page\":null,\"active\":false}],\"next_page_url\":null,\"path\":\"\\\/\",\"per_page\":10,\"prev_page_url\":null,\"to\":2,\"total\":2}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "View Airport",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "v2\/airports\/:airport_ident",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/v2\/airports\/:airport_ident",
+                            "variable": [
+                                {
+                                    "id": "airport_ident",
+                                    "key": "airport_ident",
+                                    "value": "EGLL",
+                                    "description": "Airport ICAO."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Provides basic information about a single airport\n\n **Requried Token Scopes**: \n - *airports:view* \n"
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"id\":1,\"ident\":\"JXVE\",\"icao_code\":\"JXVE\",\"iata_code\":null,\"name\":\"Braun Isle\",\"type\":\"medium_airport\",\"latitude\":-8.39338,\"longitude\":103.866487,\"elevation_ft\":623,\"iso_a2_country\":\"GB\",\"has_charts\":false,\"has_sources\":false}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "List Airport Charts",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "v2\/airports\/:airport_ident\/charts",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/v2\/airports\/:airport_ident\/charts",
+                            "variable": [
+                                {
+                                    "id": "airport_ident",
+                                    "key": "airport_ident",
+                                    "value": "EGLL",
+                                    "description": "Airport ICAO."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Provides a list of charts available for the airport. The details for a chart can then be loaded with the \/charts\/ endpoint(s).\n\n **Requried Token Scopes**: \n - *charts:index* \n"
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"current_page\":1,\"data\":[{\"id\":\"dc505ffe-58a8-35d1-b100-fa0da3fc2c5c\",\"parent_id\":null,\"airport_icao\":\"RTYC\",\"name\":\"Ground Parking Chart\",\"code\":\"1-2\",\"type\":3,\"type_key\":\"GroundLayout\",\"meta\":[{\"type\":0,\"type_key\":\"Runways\",\"value\":[\"26L\",\"08R\"]}],\"view_url\":\"https:\\\/\\\/chartfox.org\\\/RTYC#dc505ffe-58a8-35d1-b100-fa0da3fc2c5c\",\"has_georeferences\":false},{\"id\":\"bce454c4-1542-3f36-b546-8a269c829718\",\"parent_id\":null,\"airport_icao\":\"VXUW\",\"name\":\"Ground Parking Chart\",\"code\":\"1-2\",\"type\":3,\"type_key\":\"GroundLayout\",\"meta\":[{\"type\":0,\"type_key\":\"Runways\",\"value\":[\"26L\",\"08R\"]}],\"view_url\":\"https:\\\/\\\/chartfox.org\\\/VXUW#bce454c4-1542-3f36-b546-8a269c829718\",\"has_georeferences\":false}],\"first_page_url\":\"\\\/?page=1\",\"from\":1,\"last_page\":1,\"last_page_url\":\"\\\/?page=1\",\"links\":[{\"url\":null,\"label\":\"&laquo; Previous\",\"page\":null,\"active\":false},{\"url\":\"\\\/?page=1\",\"label\":\"1\",\"page\":1,\"active\":true},{\"url\":null,\"label\":\"Next &raquo;\",\"page\":null,\"active\":false}],\"next_page_url\":null,\"path\":\"\\\/\",\"per_page\":40,\"prev_page_url\":null,\"to\":2,\"total\":2}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "List Grouped Airport Charts",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "v2\/airports\/:airport_ident\/charts\/grouped",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/v2\/airports\/:airport_ident\/charts\/grouped",
+                            "variable": [
+                                {
+                                    "id": "airport_ident",
+                                    "key": "airport_ident",
+                                    "value": "EGLL",
+                                    "description": "Airport ICAO."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Provides a dictionary of charts, grouped by type, for the airport. The dictionary keys are Chart Type enums\n\n **Requried Token Scopes**: \n - *charts:index* \n"
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n    \"data\": {\n        \"0\": [\n            {\n                \"id\": \"55813afc-8119-4887-a0a3-f7f8ebb66609\",\n                \"parent_id\": null,\n                \"airport_icao\": \"EGLL\",\n                \"name\": \"ATC SURVEILLANCE MINIMUM ALTITUDE CHART\",\n                \"code\": \"5-1\",\n                \"type\": 0,\n                \"type_key\": \"Unknown\",\n                \"meta\": [\n                    {\n                        \"type\": 0,\n                        \"type_key\": \"Runways\",\n                        \"value\": [\n                            \"27L\",\n                            \"27R\"\n                        ]\n                    }\n                ],\n                \"has_georeferences\": false\n            }\n        ],\n        \"1\": [\n            {\n                \"id\": \"5878fa29-c972-46f1-8e75-2e5fe4093e24\",\n                \"parent_id\": null,\n                \"airport_icao\": \"EGLL\",\n                \"name\": \"Bird Activity\",\n                \"code\": null,\n                \"type\": 1,\n                \"type_key\": \"General\",\n                \"meta\": [\n                    {\n                        \"type\": 0,\n                        \"type_key\": \"Runways\",\n                        \"value\": [\n                            \"27L\",\n                            \"27R\"\n                        ]\n                    }\n                ],\n                \"has_georeferences\": false\n            }\n        ],\n        \"3\": [\n            {\n                \"id\": \"5878fa29-c972-46f1-8e75-2e5fe4093e25\",\n                \"parent_id\": null,\n                \"airport_icao\": \"EGLL\",\n                \"name\": \"AERODROME CHART\",\n                \"code\": null,\n                \"type\": 3,\n                \"type_key\": \"Ground\",\n                \"meta\": [\n                    {\n                        \"type\": 0,\n                        \"type_key\": \"Runways\",\n                        \"value\": [\n                            \"27L\",\n                            \"27R\"\n                        ]\n                    }\n                ],\n                \"has_georeferences\": true\n            }\n        ],\n        \"4\": [\n            {\n                \"id\": \"5878fa29-c972-46f1-8e75-2e5fe4093e26\",\n                \"parent_id\": null,\n                \"airport_icao\": \"EGLL\",\n                \"name\": \"COMPTON 3F 3G 5J 4K\",\n                \"code\": null,\n                \"type\": 4,\n                \"type_key\": \"SID\",\n                \"meta\": [\n                    {\n                        \"type\": 0,\n                        \"type_key\": \"Runways\",\n                        \"value\": [\n                            \"27L\",\n                            \"27R\"\n                        ]\n                    }\n                ],\n                \"has_georeferences\": false\n            }\n        ],\n        \"5\": [\n            {\n                \"id\": \"5878fa29-c972-46f1-8e75-2e5fe4093e34\",\n                \"parent_id\": null,\n                \"airport_icao\": \"EGLL\",\n                \"name\": \"FITBO 1H\",\n                \"code\": null,\n                \"type\": 5,\n                \"type_key\": \"STAR\",\n                \"meta\": [\n                    {\n                        \"type\": 0,\n                        \"type_key\": \"Runways\",\n                        \"value\": [\n                            \"27L\"\n                        ]\n                    }\n                ],\n                \"has_georeferences\": false\n            }\n        ],\n        \"6\": [\n            {\n                \"id\": \"5878fa29-c972-46f1-8e75-2e5fe4093d24\",\n                \"parent_id\": null,\n                \"airport_icao\": \"EGLL\",\n                \"name\": \"RNP RWY 27L\",\n                \"code\": \"8-9\",\n                \"type\": 6,\n                \"type_key\": \"Approach\",\n                \"meta\": [\n                    {\n                        \"type\": 0,\n                        \"type_key\": \"Runways\",\n                        \"value\": [\n                            \"27L\"\n                        ]\n                    },\n                    {\n                        \"type\": 2,\n                        \"type_key\": \"ProcedureType\",\n                        \"value\": [\n                            50\n                        ]\n                    }\n                ],\n                \"has_georeferences\": false\n            }\n        ]\n    }\n}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 404,
+                            "body": "",
+                            "name": "Airport not found"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Charts",
+            "description": "\nEndpoints for getting details and files for charts",
+            "item": [
+                {
+                    "name": "Get Chart",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "v2\/charts\/:chart_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/v2\/charts\/:chart_id",
+                            "variable": [
+                                {
+                                    "id": "chart_id",
+                                    "key": "chart_id",
+                                    "value": "7fa053e7-6f65-48e2-b47e-a09b5e9da8e8",
+                                    "description": "Chart UUID"
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Provides detailed chart information, including how to access it\n\n **Requried Token Scopes**: \n - *charts:view* \n\n\n **Optional Token Scopes**: \n - *charts:files* If the token has this ability and the chart has them, first-party hosted mirrors of the chart will be included\n - *charts:geos* If the token has this ability and the chart has them, geo-referencing data will be included for the chart\n - *charts:view_source_url* If the token has this ability, the direct URL to view the chart is included\n"
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"id\":\"00d5de24-a0fb-33d9-920a-3c2895a40a17\",\"parent_id\":null,\"airport_icao\":\"YFNV\",\"name\":\"SID BOGNA1X\",\"code\":\"4-3\",\"type\":4,\"type_key\":\"SID\",\"url\":\"https:\\\/\\\/chartfox.org\\\/storage\\\/charts\\\/file\\\/path\",\"view_url\":\"https:\\\/\\\/chartfox.org\\\/YFNV#00d5de24-a0fb-33d9-920a-3c2895a40a17\",\"source_url\":\"http:\\\/\\\/example.org\\\/path\\\/to\\\/chart.pdf\",\"source_url_type\":0,\"source_uuid\":null,\"meta\":[{\"type\":0,\"type_key\":\"Runways\",\"value\":[\"26L\",\"08R\"]}],\"source\":{\"id\":2,\"name\":\"ExSource\",\"url\":\"http:\\\/\\\/kuhic.info\\\/ipsam-totam-corrupti-unde-nulla\",\"display_name\":\"Example Source Ltd\",\"iso_a2_countries\":[\"AE\"],\"copyright_statement_short\":\"Voluptatibus et consectetur.\",\"copyright_statement_long\":null,\"copyright_status_description\":\"Non commercial no reproduction\",\"last_full_update\":null},\"files\":[{\"type\":1,\"url\":\"https:\\\/\\\/chartfox.org\\\/storage\\\/charts\\\/file\\\/path\"}],\"georefs\":[{\"tx\":1549.01,\"ty\":1142.7,\"k\":6.76,\"transform_angle\":261.1,\"pdf_page_rotation\":270,\"page\":1}],\"requires_preauth\":false,\"allows_iframe\":true,\"has_georeferences\":true}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Interfaces",
+            "description": "\nEndpoints for getting embeddable interfaces that can be used in your own site in an iframe",
+            "item": [
+                {
+                    "name": "Airport Chart Browser",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "v2\/interfaces\/airport\/:airport_ident",
+                            "query": [
+                                {
+                                    "key": "token",
+                                    "value": "%7BYOUR+TOKEN+HERE%7D",
+                                    "description": "Your API token",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "darkMode",
+                                    "value": "1",
+                                    "description": "",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/v2\/interfaces\/airport\/:airport_ident?token=%7BYOUR+TOKEN+HERE%7D&darkMode=1",
+                            "variable": [
+                                {
+                                    "id": "airport_ident",
+                                    "key": "airport_ident",
+                                    "value": "EGLL",
+                                    "description": "Airport ICAO Code"
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Provides a 'lite' verison of the ChartFox application, complete with chart filtering and displaying.\n\nBecause this is a client-side API method and it uses iframes, to authenticate with this method\n**you must** provide your API token in the query string (e.g. ?token={YOUR TOKEN HERE})\n\n **Requried Token Scopes**: \n - *interface:airportCharts* \n",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "\"<HTML DOCUMENT>\"",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "OAuth User Data",
+            "description": "\nEndpoints for access data associated with the OAuth User",
+            "item": [
+                {
+                    "name": "User Details",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "v2\/user",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/v2\/user"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Retrieve details about the current authenticated user\n\n **Requried Token Scopes**: \n - *oauth:user:name* \n"
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"id\":1,\"first_name\":\"Arnulfo\",\"last_name\":\"Kilback\",\"full_name\":\"Arnulfo Kilback\",\"feature_grant_ids\":[\"native_app\"]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "User Telemetry",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "v2\/user\/telemetry",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/v2\/user\/telemetry"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Access OAuth user's flight simulator telemetry, if any is available.\n\n **Requried Token Scopes**: \n - *oauth:telemetry:view* \n"
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"latitude\":-67.208176,\"longitude\":-54.805696,\"heading\":159,\"source\":\"Chart fox uplink\",\"next_update\":\"2023-08-08T10:00:01+00:00\"}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 404,
+                            "body": "{\"message\": \"No telemetry currently available for this user\"}",
+                            "name": "no telemetry available"
+                        }
+                    ]
+                },
+                {
+                    "name": "Update user's telemetry",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "v2\/user\/telemetry",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/v2\/user\/telemetry"
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"latitude\":1,\"longitude\":22,\"heading\":7,\"speed\":16}"
+                        },
+                        "description": "\n\n **Requried Token Scopes**: \n - *oauth:telemetry:update* \n"
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"latitude\":-49.896371,\"longitude\":114.204521,\"heading\":294,\"source\":\"Chart fox uplink\",\"next_update\":\"2023-08-08T10:00:01+00:00\"}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Error Reports",
+            "description": "\nEndpoints for error reports",
+            "item": [
+                {
+                    "name": "List User Error Reports",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "v2\/user\/error-reports",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/v2\/user\/error-reports"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "\n\n **Requried Token Scopes**: \n - *oauth:user:errorreports:view* \n"
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"current_page\":1,\"data\":[{\"id\":1,\"status\":1,\"issue\":1,\"message\":\"Voluptatibus est non sequi enim. Dolore aliquid tenetur nesciunt perspiciatis hic eveniet. Itaque vel voluptatem est eius. Odio possimus et est accusamus et.\",\"chart\":null,\"staff_message\":null,\"created_at\":\"2026-01-01T22:43:26+00:00\",\"updated_at\":\"2026-01-01T22:43:26+00:00\"},{\"id\":2,\"status\":1,\"issue\":0,\"message\":\"Fugit doloribus at cumque voluptatum architecto fuga consequatur harum. Qui quia est est rerum animi quidem consequuntur aperiam. Hic molestiae fugiat deleniti aspernatur voluptas beatae molestias illo.\",\"chart\":null,\"staff_message\":null,\"created_at\":\"2026-01-01T22:43:26+00:00\",\"updated_at\":\"2026-01-01T22:43:26+00:00\"}],\"first_page_url\":\"\\\/?page=1\",\"from\":1,\"last_page\":1,\"last_page_url\":\"\\\/?page=1\",\"links\":[{\"url\":null,\"label\":\"&laquo; Previous\",\"page\":null,\"active\":false},{\"url\":\"\\\/?page=1\",\"label\":\"1\",\"page\":1,\"active\":true},{\"url\":null,\"label\":\"Next &raquo;\",\"page\":null,\"active\":false}],\"next_page_url\":null,\"path\":\"\\\/\",\"per_page\":20,\"prev_page_url\":null,\"to\":2,\"total\":2}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Create a new Error Report",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "v2\/user\/error-reports",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/v2\/user\/error-reports"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"issue\":4326.41688,\"message\":\"miyvdljnikhwaykcmyuwpwlvqwrsitcpscqldzsnrwtujwvlxjklqppwqbewtnnoqitpxntltc\",\"chart_id\":\"architecto\"}"
+                        },
+                        "description": "\n\n **Requried Token Scopes**: \n - *oauth:user:errorreports:create* \n"
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"id\":1,\"status\":1,\"issue\":3,\"message\":\"Explicabo at possimus suscipit sit. Laboriosam et illum sit dolores. Id quo ut expedita magnam omnis rerum et. Iure necessitatibus pariatur omnis repellendus.\",\"chart\":null,\"staff_message\":null,\"created_at\":\"2026-01-01T22:43:26+00:00\",\"updated_at\":\"2026-01-01T22:43:26+00:00\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Show User Error Reports",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "v2\/user\/error-reports\/:report_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/v2\/user\/error-reports\/:report_id",
+                            "variable": [
+                                {
+                                    "id": "report_id",
+                                    "key": "report_id",
+                                    "value": "16",
+                                    "description": "The ID of the report."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "\n\n **Requried Token Scopes**: \n - *oauth:user:errorreports:view* \n"
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"id\":1,\"status\":1,\"issue\":4,\"message\":\"Asperiores nostrum eos ut eius quam. Sit ullam maxime dignissimos quos et odio veniam. Voluptas dolorem tempore sapiente. Itaque expedita et labore molestias quia et voluptatibus. Vel voluptatem omnis sint reprehenderit ad similique soluta.\",\"chart\":null,\"staff_message\":null,\"created_at\":\"2026-01-01T22:43:26+00:00\",\"updated_at\":\"2026-01-01T22:43:26+00:00\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Update an exisiting Error Report",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "v2\/user\/error-reports\/:report_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/v2\/user\/error-reports\/:report_id",
+                            "variable": [
+                                {
+                                    "id": "report_id",
+                                    "key": "report_id",
+                                    "value": "16",
+                                    "description": "The ID of the report."
+                                },
+                                {
+                                    "id": "report",
+                                    "key": "report",
+                                    "value": "architecto",
+                                    "description": "ID of the error report"
+                                }
+                            ]
+                        },
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "[]"
+                        },
+                        "description": "\n\n **Requried Token Scopes**: \n - *oauth:user:errorreports:view* \n"
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"id\":1,\"status\":1,\"issue\":4,\"message\":\"Laborum officia voluptas veniam similique. Mollitia molestias quia aut consequuntur sint error ipsam. Ad eum et consequuntur quis assumenda explicabo.\",\"chart\":null,\"staff_message\":null,\"created_at\":\"2026-01-01T22:43:26+00:00\",\"updated_at\":\"2026-01-01T22:43:26+00:00\"}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "Authorization",
+                "type": "string"
+            }
+        ]
+    }
+}
